@@ -56,9 +56,3 @@ Use dummy credentials for development. Android builds and desktop tests cover di
 | `Platforms/Android/` | Biometrics, clipboard, manifest, and lifecycle integration |
 | `Tests/PasswordVault.Tests/` | Desktop automated tests using temporary data and platform doubles |
 | `docs/` | Architecture, security boundaries, and development notes |
-
-## Status and limitations
-
-The current implementation has been exercised with dummy data on Android devices. The latest local automated run passed 126 tests, and Android Debug and Release builds succeeded. A production-signed update containing the background-draft change has not yet been verified on a physical device. Independent security review, comprehensive physical-device acceptance, and signed-update verification are still pending.
-
-No license has been selected for this repository; publication alone does not grant permission to reuse or redistribute the code.
