@@ -1,0 +1,47 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# OS-generated files
+.DS_Store
+
+# Local vaults, signing material, packaged apps, and secret configuration
+*.pvlt
+*.pvlt.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab
+.env
+.env.*
+
+# Local development records and host-specific signing helpers
+/AGENTS.md
+/PROGRESS.md
+/PROJECT_HANDOVER.md
+/IMPLEMENTATION_PROGRESS.md
+/CORRECTIVE_SPRINT_REPORT.md
+/DEVICE_TEST_CHECKLIST.md
+/QA_REPORT.md
+/SECURITY_REVIEW.md
+/REQUIREMENTS_TRACEABILITY.md
+/SRS_V2_ADDENDUM.md
+/HLD_V2_ADDENDUM.md
+/LLD_V2_ADDENDUM.md
+/VAULT_V2_DESIGN.md
+/VAULT_V2_IMPLEMENTATION_REPORT.md
+/MIGRATION_DESIGN.md
+/PHASE_5A_REPORT.md
+/PHASE_5B_REPORT.md
+/PHASE_5C_REPORT.md
+/Prepare-AvaultSigning.ps1
+/Sign-AvaultUpdate.ps1
