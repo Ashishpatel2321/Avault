@@ -1,8 +1,10 @@
 # Avault
 
-Avault is a personal, offline password vault for Android, built with C# and .NET MAUI. It keeps credentials on the device and is designed around a master password, local encrypted storage, and optional strong-biometric unlock.
+[![CI](https://github.com/Ashishpatel2321/Avault/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashishpatel2321/Avault/actions/workflows/ci.yml)
 
-> **Security status:** This is a portfolio project that has not received an independent security audit. Device and release verification are incomplete. Do not rely on it for real credentials without an independent review and your own risk assessment.
+Avault is a personal, offline password vault for Android, built with **C#** and **.NET 11 MAUI**. It keeps credentials strictly on the device and is designed around a master password, authenticated local encrypted storage, and optional strong-biometric unlock.
+
+> **Security status:** This is a portfolio project that has **not** received an independent security audit. Device and release verification are incomplete. Do not rely on it for real credentials without an independent review and your own risk assessment.
 
 ## Features
 
@@ -20,18 +22,18 @@ Notes appear on dashboard cards. Android controls the lifetime of copied clipboa
 
 The app uses .NET MAUI XAML and MVVM. Domain contracts and models are separated from the UI, while infrastructure handles sessions, authenticated encrypted storage, migration, and Android platform adapters.
 
-```text
-MAUI pages + view models
-        |
-        v
-Vault service + session
-        |
-        +-- Encrypted V2 storage / legacy migration
-        +-- Android Keystore + biometric prompt
-        +-- Android sensitive clipboard
+```mermaid
+flowchart TB
+    UI["MAUI Pages + MainViewModel<br/>(XAML / MVVM)"] --> SVC["VaultService + VaultSession<br/>(Serialization, Locking, Generation Fences)"]
+    SVC --> DRAFT["BackgroundDraftCoordinator<br/>(Encrypted In-Memory Draft)"]
+    SVC --> STORE["HybridVaultStorage<br/>(No-Backup Storage & Migration)"]
+    STORE --> V2["VaultV2Codec<br/>(Argon2id + HKDF-SHA256 + AES-GCM)"]
+    STORE --> LEG["EncryptedVaultStorage<br/>(Legacy Format Support)"]
+    SVC --> BIO["AndroidBiometricKeyService<br/>(BiometricPrompt + Keystore Cipher)"]
+    UI --> CLIP["SensitiveClipboardService<br/>(Android Sensitive Clip)"]
 ```
 
-The vault format uses Argon2id, AES-GCM, and HKDF-SHA256; biometric operations use a Keystore-backed cipher. This description is not a security certification. See [Architecture and security](docs/ARCHITECTURE.md) for design boundaries and limitations.
+The vault format uses **Argon2id**, **AES-GCM**, and **HKDF-SHA256**; biometric operations use a Keystore-backed cipher. This description is not a security certification. See [Architecture and security](docs/ARCHITECTURE.md) for design boundaries and limitations.
 
 ## Build and test
 
@@ -54,5 +56,14 @@ Use dummy credentials for development. Android builds and desktop tests cover di
 | `ViewModels/` and root XAML pages | Presentation, navigation, and UI state |
 | `Infrastructure/` | Vault orchestration, session, storage, and migration |
 | `Platforms/Android/` | Biometrics, clipboard, manifest, and lifecycle integration |
-| `Tests/PasswordVault.Tests/` | Desktop automated tests using temporary data and platform doubles |
+| `Tests/PasswordVault.Tests/` | Desktop automated xUnit suite (126 passing tests using temporary data and platform doubles) |
 | `docs/` | Architecture, security boundaries, and development notes |
+
+## Planned / Remaining Validation *(Not Yet Implemented)*
+
+- Full physical-device acceptance testing across Android 13+ hardware builds.
+- Production-signed in-place upgrade verification.
+- Independent third-party security review before any real-world credential use.
+- Screenshot/demo gallery once physical-device verification is complete.
+
+See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for reporting guidelines and contribution setup.
